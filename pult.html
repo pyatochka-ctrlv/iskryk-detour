@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пульт: Об’їзна дорога (лише для вчительки)</title>
+<link rel="icon" href="assets/iskryk/iskryk-point.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600..900&display=swap">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/pult.css">
+</head>
+<body>
+<header>
+  <h1 id="level"></h1>
+  <div id="status" role="status"><i></i><span></span> <a href="index.html" target="_blank" rel="noopener">Відкрити екран гри</a></div>
+  <button id="sound" type="button" role="switch" aria-checked="false"><i></i><span>Звук вимкнено</span></button>
+</header>
+<p id="warn" hidden></p>
+<main>
+  <section id="view">
+    <div id="mini"><iframe src="index.html?preview" title="Що зараз бачать діти" tabindex="-1"></iframe></div>
+    <small>Зараз бачать діти</small>
+  </section>
+  <section id="story">
+    <h2 id="storyHead"></h2>
+    <p id="situation"></p>
+    <div id="hint">
+      <h2>Приклади об’їздів <small>натисніть, якщо дитина сказала саме так</small></h2>
+      <div id="examples"></div>
+    </div>
+  </section>
+  <section id="routes" aria-label="Маршрут">
+    <button type="button" class="route crash" data-r="crash">Врізатися<small>бі-бі! А що буде, якщо…</small></button>
+    <button type="button" class="route sulk" data-r="sulk">Образитися<small>А що буде, якщо…</small></button>
+    <button type="button" class="route detour" data-r="detour" aria-expanded="false" aria-controls="phrases">Об’їзд<small>видих → «Добре» → «А можна…?»</small></button>
+  </section>
+  <section id="phrases" hidden>
+    <h2>Яку фразу сказала дитина?</h2>
+    <div id="chips"></div>
+    <form id="own">
+      <label for="ownText">Свій варіант</label>
+      <input id="ownText" type="text" maxlength="70" autocomplete="off" placeholder="Коротко впишіть слова дитини">
+      <button type="submit">Показати</button>
+      <fieldset id="replies"><legend></legend></fieldset>
+    </form>
+  </section>
+</main>
+<nav>
+  <button type="button" id="back">Назад</button>
+  <button type="button" id="next"></button>
+  <button type="button" id="final">Фінал</button>
+  <button type="button" id="restart">Почати спочатку</button>
+</nav>
+<script src="data.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/pult.js"></script>
+</body>
+</html>

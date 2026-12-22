@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Об’їзна дорога: екран гри</title>
+<link rel="icon" href="assets/iskryk/iskryk-head-only.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600..900&display=swap">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/screen.css">
+</head>
+<body>
+<div id="stage">
+  <svg id="world" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+
+  <div class="bubble" id="bAsk"><span class="ico"></span><span class="txt"></span></div>
+  <div class="bubble" id="bNo"><span class="name"></span><span class="txt"></span></div>
+  <div class="bubble" id="bSay"><span class="txt"></span></div>
+
+  <div id="mood">
+    <img data-m="angry" src="assets/iskryk/iskryk-angry.svg" alt="">
+    <img data-m="cry" src="assets/iskryk/iskryk-cry.svg" alt="">
+    <img data-m="calm" src="assets/iskryk/iskryk-calm-talk.svg" alt="">
+  </div>
+  <div id="steps"></div>
+
+  <div class="plate" id="title"></div>
+  <div class="plate" id="other"></div>
+  <div class="plate" id="finalText"></div>
+  <div id="party">
+    <img class="p1" src="assets/iskryk/iskryk-celebrate.svg" alt="">
+    <img class="p2" src="assets/iskryk/iskrynka-happy.svg" alt="">
+  </div>
+  <canvas id="confetti" width="1920" height="1080"></canvas>
+  <button id="fs" type="button" aria-label="На весь екран" title="На весь екран">
+    <svg viewBox="0 0 40 40" fill="none" stroke="#2B2266" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14V4h10M26 4h10v10M36 26v10H26M14 36H4V26"/></svg>
+  </button>
+</div>
+<script src="data.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/art.js"></script>
+<script src="js/screen.js"></script>
+</body>
+</html>

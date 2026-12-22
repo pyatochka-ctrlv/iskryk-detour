@@ -1,0 +1,9 @@
+:root {
+  --bg: #FFF3DE; --navy: #2B2266; --yellow: #FFD43F; --blue: #42A5FF; --green: #33D6A0;
+  --coral: #FF7A5E; --violet: #8A6FE0; --white: #FFFDF7;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body, button, input { font-family: "Nunito", "Trebuchet MS", system-ui, sans-serif; color: var(--navy); }
+body { background: var(--bg); font-weight: 700; }
+[hidden] { display: none !important; }

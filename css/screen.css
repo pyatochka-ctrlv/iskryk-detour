@@ -1,0 +1,142 @@
+/* Екран гри: сцена 1920×1080, яку screen.js масштабує під вікно */
+body { overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: #BFEFD9; }
+#world { position: absolute; inset: 0; width: 1920px; height: 1080px; transition: filter .9s; }
+#world text { font-family: inherit; }
+#stage.gloomy #world { filter: saturate(.38) brightness(.9); }
+
+/* машинка */
+.car-body { animation: bob 1.1s ease-in-out infinite; }
+#car.moving .car-body { animation-duration: .42s; }
+@keyframes bob { 50% { transform: translateY(-3px); } }
+
+/* шлагбаум */
+.arm { transform: rotate(-108deg); }
+.down .arm { transform: rotate(-58deg); }
+.dropping .arm { animation: armdrop .85s; }
+@keyframes armdrop {
+  0% { transform: rotate(-108deg); animation-timing-function: ease-in; }
+  45% { transform: rotate(-54deg); animation-timing-function: ease-out; }
+  64% { transform: rotate(-70deg); animation-timing-function: ease-in; }
+  82% { transform: rotate(-57deg); } 100% { transform: rotate(-58deg); }
+}
+.sign { transform: scale(0); }
+.down .sign { transform: scale(1); }
+.dropping .sign { animation: pop .5s .4s backwards; }
+.hit .arm { animation: armhit .9s; }
+.hit .sign { animation: signhit .9s; }
+@keyframes armhit { 20% { transform: rotate(-46deg); } 50% { transform: rotate(-66deg); } 75% { transform: rotate(-54deg); } }
+@keyframes signhit { 20% { transform: rotate(16deg); } 50% { transform: rotate(-11deg); } 75% { transform: rotate(5deg); } }
+@keyframes pop { 0% { transform: scale(0); } 65% { transform: scale(1.18); } 100% { transform: scale(1); } }
+
+/* вогники */
+.bulb { fill: #D8D4E8; transition: fill .4s; }
+.halo { opacity: 0; transform-origin: 0 -84px; transition: opacity .5s; }
+.lit .bulb { fill: #FFD43F; }
+.lit .halo { opacity: .45; animation: glow 3s ease-in-out infinite; }
+@keyframes glow { 50% { transform: scale(1.18); } }
+.rays { opacity: 0; transform-origin: 0 -84px; }
+.burst .rays { animation: rays 1.1s ease-out; }
+@keyframes rays { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.7); } }
+.gbulb { fill: #D8D4E8; transition: fill .4s; }
+.gbulb.lit { fill: #FFD43F; }
+#flag { animation: flag 2.4s ease-in-out infinite; }
+@keyframes flag { 50% { transform: skewY(6deg); } }
+
+/* люди */
+.m-yes { display: none; }
+.yes .m-yes { display: inline; }
+.yes .m-no { display: none; }
+.wave { animation: wave .9s ease-in-out infinite; transform-origin: -24px -42px; }
+@keyframes wave { 50% { transform: rotate(-14deg); } }
+.yes .person { animation: hop .7s 2; }
+@keyframes hop { 40% { transform: translateY(-13px); } }
+#who { transition: opacity .3s; opacity: 0; }
+#who.show { opacity: 1; }
+#who.show .pop { animation: pop .5s; }
+
+/* хмаринка, пара, іскорки */
+#cloud { opacity: 0; transform: translateY(-50px); transition: opacity .6s, transform .8s; }
+#cloud.show { opacity: 1; transform: none; }
+.drop { animation: drop 1.8s linear infinite; }
+@keyframes drop { 0% { transform: translateY(-6px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(44px); opacity: 0; } }
+.puff { opacity: 0; animation: puff 1.7s ease-out both; }
+@keyframes puff { 0% { transform: scale(.3); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(var(--dx), -86px) scale(1.5); opacity: 0; } }
+.spark { animation: spark 1.2s ease-out both; }
+@keyframes spark { 0% { transform: scale(0); opacity: 1; } 40% { transform: scale(1.2) rotate(30deg); opacity: 1; } 100% { transform: scale(.4) rotate(80deg); opacity: 0; } }
+#boom { opacity: 0; }
+#boom.show { animation: boom 1.3s both; }
+@keyframes boom { 0% { transform: scale(.2); opacity: 0; } 18% { transform: scale(1.15); opacity: 1; } 75% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.05); opacity: 0; } }
+
+/* бульбашки */
+.bubble {
+  position: absolute; background: var(--white); border: 5px solid var(--navy); border-radius: 40px;
+  padding: 22px 38px 26px; font-weight: 800; font-size: 54px; line-height: 1.14; text-align: center;
+  opacity: 0; transform: scale(.4); transform-origin: var(--tail) 110%; visibility: hidden;
+  transition: transform .45s cubic-bezier(.3, 1.6, .5, 1), opacity .25s, visibility .25s;
+}
+.bubble.show { opacity: 1; transform: none; visibility: visible; }
+.bubble .tail { position: absolute; left: calc(var(--tail) - 36px); bottom: -54px; width: 72px; height: 59px; }
+.bubble .name { display: block; font-size: 36px; font-weight: 900; color: #6A4DC4; margin-bottom: 4px; }
+.bubble .txt { overflow-wrap: anywhere; text-wrap: balance; }
+#bAsk { display: flex; align-items: center; gap: 26px; text-align: left; bottom: 700px; left: 70px; max-width: 850px; }
+#bAsk .ico { flex: 0 0 auto; width: 130px; height: 130px; }
+#bAsk .ico svg { display: block; width: 100%; height: 100%; }
+#bNo { bottom: 795px; right: 50px; max-width: 830px; min-width: 330px; }
+#bSay { bottom: 700px; left: 150px; max-width: 880px; min-width: 400px; background: #FFF0B0; font-weight: 900; }
+.flip #bAsk { left: auto; right: 70px; }
+.flip #bNo { right: auto; left: 50px; }
+.flip #bSay { left: auto; right: 150px; }
+
+/* портрет Іскрика: що він зараз відчуває */
+#mood {
+  position: absolute; left: 56px; bottom: 34px; width: 356px; height: 356px; border-radius: 50%;
+  border: 5px solid var(--navy); background: #FFE1D8; opacity: 0; transform: scale(.3);
+  transition: transform .5s cubic-bezier(.3, 1.5, .5, 1), opacity .3s, background .4s;
+}
+.flip #mood { left: auto; right: 56px; }
+#mood.show { opacity: 1; transform: none; }
+#mood img { position: absolute; left: 24px; top: 22px; width: 298px; height: 298px; opacity: 0; transition: opacity .35s; }
+#mood img.on { opacity: 1; }
+#mood[data-m="angry"] { background: #FFD5C9; }
+#mood[data-m="cry"] { background: #CFE8FF; }
+#mood[data-m="calm"] { background: #D3F7E9; }
+#mood[data-m="angry"] img.on { animation: shake .5s 3; }
+#mood[data-m="cry"] img.on { animation: sob 1.6s ease-in-out infinite; }
+#mood[data-m="calm"] img.on { animation: breathe 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes shake { 25% { transform: translateX(-9px) rotate(-3deg); } 75% { transform: translateX(9px) rotate(3deg); } }
+@keyframes sob { 50% { transform: translateY(8px) scaleY(.97); } }
+@keyframes breathe { 45% { transform: scale(1.06); } }
+
+/* три кроки об’їзду */
+#steps { position: absolute; right: 30px; bottom: 30px; display: flex; gap: 10px; opacity: 0; transform: translateY(60px); transition: .5s; }
+.flip #steps { right: auto; left: 30px; }
+#steps.show { opacity: 1; transform: none; }
+#steps span { background: var(--white); border: 5px solid var(--navy); border-radius: 36px; padding: 9px 15px; font-size: 34px; font-weight: 900; white-space: nowrap; transition: background .4s, transform .4s; }
+#steps span.on { background: var(--green); transform: translateY(-10px); }
+
+.plate { position: absolute; background: var(--white); border: 5px solid var(--navy); border-radius: 40px; font-weight: 900; text-align: center; opacity: 0; visibility: hidden; transform: scale(.6); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .3s, visibility .3s; }
+.plate.show { opacity: 1; visibility: visible; transform: none; }
+#title { left: 50px; top: 36px; padding: 14px 46px 20px; font-size: 92px; line-height: 1; background: var(--yellow); }
+#other { left: 520px; width: 880px; bottom: 50px; padding: 18px 30px 26px; font-size: 64px; }
+#finalText { left: 60px; top: 60px; width: 940px; padding: 26px 40px 36px; font-size: 104px; line-height: 1.05; background: var(--yellow); z-index: 2; }
+
+#party img { position: absolute; opacity: 0; transition: opacity .5s; pointer-events: none; }
+#party.show img { opacity: 1; animation: jump 1.1s ease-in-out infinite; }
+#party .p1 { left: 60px; bottom: 30px; width: 520px; }
+#party .p2 { left: 560px; bottom: 30px; width: 440px; }
+#party.show .p2 { animation-delay: -.55s; }
+@keyframes jump { 50% { transform: translateY(-38px); } }
+#confetti { position: absolute; inset: 0; pointer-events: none; }
+
+#fs { position: absolute; right: 24px; top: 24px; width: 84px; height: 84px; border-radius: 32px; border: 5px solid var(--navy); background: var(--white); cursor: pointer; padding: 14px; opacity: 0; transition: opacity .3s; z-index: 5; }
+#fs svg { display: block; width: 100%; }
+.mouse #fs, #fs:focus-visible { opacity: 1; }
+.preview #fs { display: none; }
+body:not(.mouse) { cursor: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-property: opacity, visibility, background, fill !important; }
+  .puff, .spark { display: none; }
+  #boom.show { opacity: 1; }
+}
